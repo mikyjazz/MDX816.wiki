@@ -2,9 +2,9 @@ Welcome to the MDX816 wiki!
 
 Select a page from the right-hand side of this page.
 
-![minidexed](https://user-images.githubusercontent.com/2480569/161813414-bb156a1c-efec-44c0-802a-8926412a08e0.jpg)
+![MDX816](https://github.com/mikyjazz/MDX816/assets/38558161/0ff04726-2644-4256-ab79-6f2ff34ff0a4)
 
 <!--
-![green-minidexed-small](https://user-images.githubusercontent.com/2480569/169109422-3bea5b13-3a31-4f22-9c05-42ade11cafea.jpg)
+![green-mdx816-small](https://user-images.githubusercontent.com/2480569/169109422-3bea5b13-3a31-4f22-9c05-42ade11cafea.jpg)
 -->
 
