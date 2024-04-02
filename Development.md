@@ -5,7 +5,7 @@ This page contains information relevant for developers.
 
 This is the quickest way to start coding without having to set up software locally. Click on
 
-![image](https://user-images.githubusercontent.com/2480569/168447688-62ccdac3-6375-4c29-baf4-44758dd46636.png)
+![image](https://github.com/mikyjazz/MDX816/assets/38558161/a9059446-c805-4228-be0f-c0f2f4d8e17e)
 
 Paste (__Command-SHIFT-V__) the following:
 
@@ -29,8 +29,8 @@ Normal users do not need to build the source code, as compiled versions are prov
 # Choose your RPi
 export RPI=4
 
-git clone https://github.com/probonopd/MiniDexed
-cd MiniDexed
+git clone https://github.com/mikyjazz/MDX816
+cd MDX816
 mkdir -p kernels sdcard
 
 # Recursively pull git submodules
@@ -49,7 +49,7 @@ fi
 tar xvf gcc-arm-*-*.tar.xz 
 export PATH=$(readlink -f ./gcc-*/bin/):$PATH
 
-# Build dependencies and MiniDexed
+# Build dependencies and MDX816
 ./build.sh
 cp ./src/kernel*.img ./kernels/
 
@@ -68,16 +68,16 @@ cd sdcard
 cd ..
 cp -r ./circle-stdlib/libs/circle/boot/* sdcard
 rm -rf sdcard/config*.txt sdcard/README sdcard/Makefile sdcard/armstub sdcard/COPYING.linux
-cp ./src/config.txt ./src/minidexed.ini ./src/*img ./src/performance.ini sdcard/
+cp ./src/config.txt ./src/mdx816.ini ./src/*img ./src/performance.ini sdcard/
 echo "usbspeed=full" > sdcard/cmdline.txt
 cd sdcard
 cp ../kernels/* . || true
-zip -r ../MiniDexed_$GITHUB_RUN_NUMBER_$(date +%Y-%m-%d).zip *
+zip -r ../MDX816_$GITHUB_RUN_NUMBER_$(date +%Y-%m-%d).zip *
 cd -
 
 # Optionally, create a RPi image. This can be written to a microSD card using tools like Etcher or dd
 sudo apt install --yes  mount parted
-IMG="`date +%Y-%m-%d`_minidexed-RPi${RPI}.img"
+IMG="`date +%Y-%m-%d`_MDX816-RPi${RPI}.img"
 dd of="${IMG}" seek=50MiB bs=1 count=0
 sudo parted "${IMG}" mktable msdos
 sudo parted "${IMG}" mkpart primary fat32 2048s 100%
@@ -96,7 +96,7 @@ sudo dd if="${IMG}" of=/dev/mmcblk0 bs=512k status=progress && sync
 
 ## Booting over the network
 
-https://github.com/probonopd/CircleNetboot can be used to boot images over the network without the need to swap SD cards for each build.
+https://github.com/mikyjazz/CircleNetboot can be used to boot images over the network without the need to swap SD cards for each build.
 
 ## Logging
 
@@ -108,11 +108,11 @@ Don't output debug messages during normal operation, as this can negatively impa
 
 HINT: to better debug early events, place only one "sysex voice" to have more messages printed.
 
-Different [log levels](https://github.com/rsta2/circle/blob/bd762e6c37823e166189791f624ed633764dec84/include/circle/logger.h#L36) can be used. There is an option [loglevel=](https://github.com/rsta2/circle/blob/master/doc/cmdline.txt#L13) in the file `cmdline.txt` on the SD card which controls the amount of generated log messages. Please note that in MiniDexed, log messages will not be displayed from `IRQ_LEVEL` by default, because it uses the `REALTIME` option. For debugging purpose you may have to disable this option in `build.sh` before build if you want to see messages from IRQ handlers.
+Different [log levels](https://github.com/rsta2/circle/blob/bd762e6c37823e166189791f624ed633764dec84/include/circle/logger.h#L36) can be used. There is an option [loglevel=](https://github.com/rsta2/circle/blob/master/doc/cmdline.txt#L13) in the file `cmdline.txt` on the SD card which controls the amount of generated log messages. Please note that in MDX816 , log messages will not be displayed from `IRQ_LEVEL` by default, because it uses the `REALTIME` option. For debugging purpose you may have to disable this option in `build.sh` before build if you want to see messages from IRQ handlers.
 
 ## Naming conventions
 
-MiniDexed is based on [Circle](https://github.com/rsta2/circle/), a C++ bare metal environment for Raspberry Pi with USB (32 and 64 bit). Thanks to __@rsta2__ and contributors for this useful framework, without which MiniDexed would not exist.
+MDX816 is based on [Circle](https://github.com/rsta2/circle/), a C++ bare metal environment for Raspberry Pi with USB (32 and 64 bit). Thanks to __@rsta2__ and contributors for this useful framework, without which MDX816 would not exist.
 
 The following naming conventions are used:
 
@@ -136,7 +136,7 @@ p	Pointer to a simple or complex type
 
 ## Synth_Dexed
 
-MiniDexed is calling into [Synth_Dexed](https://codeberg.org/dcoredump/Synth_Dexed) for the actual synthesizer functionality. Thanks to __@dcoredump__ and contributors for this useful library, without which MiniDexed would not exist.
+MDX816 is calling into [Synth_Dexed](https://codeberg.org/dcoredump/Synth_Dexed) for the actual synthesizer functionality. Thanks to __@dcoredump__ and contributors for this useful library, without which MDX816 would not exist.
 
 ### Updating Synth_Dexed git submodule
 
@@ -144,8 +144,8 @@ From time to time, developers need to update a git submodule, such as `Synth_Dex
 If the submodule should be updated on an incoming pull request, then one actually needs to do the change in the respository and on the branch from which the pull request originates (example: a pull request came from `https://github.com/rsta2/MiniDexed/`, branch `enable-filter` and we want to update the `Synth_Dexed` git submodule to `c58ac7c`):
 
 ```
-git clone https://github.com/rsta2/MiniDexed/
-cd MiniDexed
+git clone https://github.com/rsta2/MDX816/
+cd MDX816
 git checkout enable-filter
 git submodule update --init --recursive
 cd Synth_Dexed
@@ -157,7 +157,7 @@ git commit -m "Update Synth_Dexed"
 git push origin enable-filter
 ```
 
-## MiniDexed Scheduling and Architecture
+## MDX816 Scheduling and Architecture
 
 On a V1 Raspberry Pi (single core) naturally all functions have to be run from within the same core process, but on a multi-core Raspberry Pi, the cores are used as follows:
 * Core 0: Initalization; IO (MIDI, buttons, encoders, etc) and user interface handling.
@@ -174,5 +174,5 @@ The following are the main code modules and classes to make all this happen:
 
 The main threads of execution and linkage are shown semi-graphically below.
 
-![MiniDexed-Structure](https://user-images.githubusercontent.com/68612569/186002564-24de9984-5bd3-4369-8efb-b765b35ddd71.png)
+![MDX816-Structure](https://user-images.githubusercontent.com/68612569/186002564-24de9984-5bd3-4369-8efb-b765b35ddd71.png)
 
